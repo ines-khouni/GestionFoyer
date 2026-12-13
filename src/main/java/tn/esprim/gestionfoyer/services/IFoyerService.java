@@ -10,4 +10,5 @@ public interface IFoyerService {
     Foyer addFoyer(Foyer f);
     void removeFoyer(Long foyerId);
     Foyer modifyFoyer(Foyer foyer);
+    Foyer ajouterFoyerEtAffecterAUniversite(Foyer foyer, long idUniversite);
 }

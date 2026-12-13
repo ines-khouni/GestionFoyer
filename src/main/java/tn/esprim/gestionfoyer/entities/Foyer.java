@@ -1,6 +1,7 @@
 package tn.esprim.gestionfoyer.entities;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -23,6 +24,7 @@ public class Foyer implements Serializable {
     private String nomFoyer;
     private Long capaciteFoyer;
 
+    @JsonIgnore
     @OneToOne(mappedBy = "foyer")
     private Universite universite;
 

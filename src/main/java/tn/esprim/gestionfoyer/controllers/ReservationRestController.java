@@ -1,10 +1,12 @@
 package tn.esprim.gestionfoyer.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprim.gestionfoyer.entities.Reservation;
 import tn.esprim.gestionfoyer.services.IReservationService;
 
+import java.util.Date;
 import java.util.List;
 
 @RestController
@@ -42,5 +44,26 @@ public class ReservationRestController {
     @PutMapping("/modify-reservation")
     public Reservation modifyReservation(@RequestBody Reservation r) {
         return reservationService.modifyReservation(r);
+    }
+
+    // http://localhost:8082/foyer/reservation/ajouter-reservation/{idBloc}/{cinEtudiant}
+    @PostMapping("/ajouter-reservation/{idBloc}/{cinEtudiant}")
+    public Reservation ajouterReservation(@PathVariable("idBloc") long idBloc,
+                                          @PathVariable("cinEtudiant") long cinEtudiant) {
+        return reservationService.ajouterReservation(idBloc, cinEtudiant);
+    }
+
+    // http://localhost:8082/foyer/reservation/annuler-reservation/{cinEtudiant}
+    @PutMapping("/annuler-reservation/{cinEtudiant}")
+    public Reservation annulerReservation(@PathVariable("cinEtudiant") long cinEtudiant) {
+        return reservationService.annulerReservation(cinEtudiant);
+    }
+
+    // http://localhost:8082/foyer/reservation/get-reservation-par-annee-et-universite/{anneeUniversite}/{nomUniversite}
+    @GetMapping("/get-reservation-par-annee-et-universite/{anneeUniversite}/{nomUniversite}")
+    public List<Reservation> getReservationParAnneeUniversitaireEtNomUniversite(
+            @PathVariable("anneeUniversite") @DateTimeFormat(pattern = "yyyy-MM-dd") Date anneeUniversite,
+            @PathVariable("nomUniversite") String nomUniversite) {
+        return reservationService.getReservationParAnneeUniversitaireEtNomUniversite(anneeUniversite, nomUniversite);
     }
 }

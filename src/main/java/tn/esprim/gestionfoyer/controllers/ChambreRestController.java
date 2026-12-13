@@ -3,6 +3,7 @@ package tn.esprim.gestionfoyer.controllers;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import tn.esprim.gestionfoyer.entities.Chambre;
+import tn.esprim.gestionfoyer.entities.TypeChambre;
 import tn.esprim.gestionfoyer.services.IChambreService;
 
 import java.util.List;
@@ -41,5 +42,13 @@ public class ChambreRestController {
     @PutMapping("/modify-chambre")
     public Chambre modifyChambre(@RequestBody Chambre c) {
         return chambreService.modifyChambre(c);
+    }
+
+    // http://localhost:8082/foyer/chambre/get-chambres-non-reservees/{nomUniversite}/{type}
+    @GetMapping("/get-chambres-non-reservees/{nomUniversite}/{type}")
+    public List<Chambre> getChambresNonReserveParNomUniversiteEtTypeChambre(
+            @PathVariable("nomUniversite") String nomUniversite,
+            @PathVariable("type") TypeChambre type) {
+        return chambreService.getChambresNonReserveParNomUniversiteEtTypeChambre(nomUniversite, type);
     }
 }

@@ -2,6 +2,7 @@ package tn.esprim.gestionfoyer.services;
 
 import tn.esprim.gestionfoyer.entities.Reservation;
 
+import java.util.Date;
 import java.util.List;
 
 public interface IReservationService {
@@ -10,4 +11,8 @@ public interface IReservationService {
     Reservation addReservation(Reservation r);
     void removeReservation(String reservationId);
     Reservation modifyReservation(Reservation reservation);
+    Reservation ajouterReservation(long idBloc, long cinEtudiant);
+
+    Reservation annulerReservation(long cinEtudiant);
+    List<Reservation> getReservationParAnneeUniversitaireEtNomUniversite(Date anneeUniversite, String nomUniversite);
 }

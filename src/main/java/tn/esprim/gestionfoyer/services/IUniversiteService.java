@@ -10,4 +10,6 @@ public interface IUniversiteService {
     Universite addUniversite(Universite u);
     void removeUniversite(Long universiteId);
     Universite modifyUniversite(Universite universite);
+    public Universite affecterFoyerAUniversite(Long idFoyer,String nomUniversite);
+    public Universite desaffecterFoyerAUniversite(Long idUniversite);
 }

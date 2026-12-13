@@ -43,4 +43,16 @@ public class UniversiteRestController {
     public Universite modifyUniversite(@RequestBody Universite u) {
         return universiteService.modifyUniversite(u);
     }
+
+    @PutMapping("/affecterFoyer/{idFoyer}/{nomUniversite}")
+    public Universite affecterFoyerAUniversite(
+            @PathVariable("idFoyer") Long idFoyer, @PathVariable("nomUniversite") String nomUniversite){
+        Universite universite = universiteService.affecterFoyerAUniversite(idFoyer, nomUniversite);
+        return universite;
+    }
+    @PutMapping( "/desaffecterFoyer/{idUniversite}")
+ public Universite desaffecterFoyerUniversite (@PathVariable ("idUniversite") Long idUniversite ) {
+     Universite universite = universiteService.desaffecterFoyerAUniversite(idUniversite);
+     return universite ;
+}
 }
